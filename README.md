@@ -8,7 +8,7 @@ DESIGN
 
 The full design places one moisture sensor in each plant bucket and wires them to a control box with a battery and PCB. Water bags hang above the garden and feed each bucket through tubes and valves, so plants are only watered when their soil's moisture drops below a certain threshold.
 
-[Design](img/Design.jpg)
+![Design](img/Design.jpg)
 
 ## Prototype
 
@@ -17,7 +17,7 @@ PROTOTYPE
 To demonstrate to the functionality of our proposed design to the client, I built a small-scale prototype with one sensor and one pump.
 **Components:** Arduino Uno, soil moisture sensor, relay module, DC water pump, tubing, AA battery pack, breadboard
 
-[Prototype](img/prototype.jpg)
+![Prototype](img/prototype.jpg)
 
 ## How it works
 
