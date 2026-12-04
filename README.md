@@ -19,6 +19,26 @@ To demonstrate to the functionality of our proposed design to the client, I buil
 
 ![Prototype](img/prototype.jpg)
 
+### Wiring
+
+| Arduino pin | Connections |
+|---|---|
+| A0 | Soil moisture sensor output |
+| D3 | Relay IN |
+| 5V / GND | Sensor and relay power |
+| Relay COM / NO | Pump and battery pack |
+
+The pump runs on its own AA battery pack instead of the Arduino's 5V pin, since the motor can draw more current than the board can safely supply. The relay isolates the pump circuit and lets the Arduino switch it on and off with a digital pin.
+
 ## How it works
 
-Thr Arduino reads a soil moisture sensor every 10 seconds. If the reading is below the threshold, it turns on a pump through a relay for 3 seconds, then waits 30 seconds for the water to spread through the soil before checking again.
+The Arduino reads a soil moisture sensor every 10 seconds. If the reading is below the threshold, it turns on a pump through a relay for 3 seconds, then waits 30 seconds for the water to spread through the soil before checking again.
+
+### Code overview
+
+The code used can be found in src/soil_moisture_controller.ino
+
+- **Sensor reading:** takes 10 analog readings and averages them, since the raw sensor values can vary a lot
+- **Threshold:** calculated at startup from calibration values, so it can be changed for different plants
+- **Pump control:** short 3 second pulses with a 30 second wait, so the soil isn't overwatered before the sensor catches up
+- **Serial output:** prints the moisture reading and pump status, which can be used for calibration and debugging
