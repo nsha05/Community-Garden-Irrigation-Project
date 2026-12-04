@@ -36,7 +36,7 @@ The Arduino reads a soil moisture sensor every 10 seconds. If the reading is bel
 
 ### Code overview
 
-The code used can be found in 'src/soil_moisture_controller.ino'
+The code used can be found in [`src/soil_moisture_controller.ino`](src/soil_moisture_controller.ino)'
 
 - **Sensor reading:** takes 10 analog readings and averages them, since the raw sensor values can vary a lot
 - **Threshold:** calculated at startup from calibration values, so it can be changed for different plants
