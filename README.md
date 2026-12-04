@@ -22,17 +22,3 @@ To demonstrate to the functionality of our proposed design to the client, I buil
 ## How it works
 
 Thr Arduino reads a soil moisture sensor every 10 seconds. If the reading is below the threshold, it turns on a pump through a relay for 3 seconds, then waits 30 seconds for the water to spread through the soil before checking again.
-
-## Code
-
-`firmware/soil_moisture_controller/soil_moisture_controller.ino`
-
-## Next steps
-
-- Switch to a capacitive moisture sensor, which lasts longer in wet soil
-- Add a potentiometer so the threshold can be adjusted without reprogramming
-- Add an ESP8266 for Wi-Fi monitoring
-
-## Team
-
-Ipshita Karmakar, Runing, Shuhan, Naisha Shah, Nirmal Arunkumar
